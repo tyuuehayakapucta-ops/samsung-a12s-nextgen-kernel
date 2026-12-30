@@ -86,13 +86,13 @@ jobs:
         run: |
           chmod +x scripts/*.sh || true
 
-          if [ "${{ github.event.inputs.enable_ksu }}" = "true" ] || [ -z "${{ github.event.inputs.enable_ksu }}" ]; then
+          if [ "${{ github.event.inputs.enable_ksu }}" = "true" ]; then
             echo "==> [1/7] Ingesting KernelSU-Next & NoMount..."
             bash scripts/setup_ksu_susfs.sh kernel_src
           fi
 
-          echo "==> [2/7] Injecting In-Kernel KCAL Display Calibration..."
-          bash scripts/inject_kcal.sh kernel_src
+          # echo "==> [2/7] Injecting In-Kernel KCAL Display Calibration..."
+          # bash scripts/inject_kcal.sh kernel_src
 
           echo "==> [3/7] Injecting 240Hz Touchscreen Polling Boost..."
           bash scripts/inject_touch_boost.sh kernel_src
@@ -103,17 +103,22 @@ jobs:
           echo "==> [5/7] Injecting 2200mA Fast Charge Boost & Bypass Power..."
           bash scripts/inject_battery_boost.sh kernel_src
 
-          echo "==> [6/7] Injecting Play Integrity & Bootloader Flag Masking..."
-          bash scripts/inject_security_mask.sh kernel_src
+          # echo "==> [6/7] Injecting Play Integrity & Bootloader Flag Masking..."
+          # bash scripts/inject_security_mask.sh kernel_src
 
           echo "==> [7/7] Injecting Mali-G52 GPU Turbo Performance..."
           bash scripts/inject_gpu_overclock.sh kernel_src
 
+          echo "==> Available defconfigs:"
+          ls -la kernel_src/arch/arm64/configs/
+
           echo "==> Running Defconfig Optimizer..."
-          DEFCONFIG=$(ls kernel_src/arch/arm64/configs/*defconfig 2>/dev/null | head -n 1)
-          if [ -n "$DEFCONFIG" ]; then
-            bash scripts/defconfig_optimizer.sh "$DEFCONFIG"
+          DEFCONFIG=$(ls kernel_src/arch/arm64/configs/*a12s*defconfig kernel_src/arch/arm64/configs/*exynos850*defconfig 2>/dev/null | head -n 1)
+          if [ -z "$DEFCONFIG" ]; then
+            DEFCONFIG=$(ls kernel_src/arch/arm64/configs/*defconfig 2>/dev/null | head -n 1)
           fi
+          echo "==> Selected DEFCONFIG: $DEFCONFIG"
+          bash scripts/defconfig_optimizer.sh "$DEFCONFIG"
 
       - name: Compile Kernel
         run: |
@@ -131,7 +136,11 @@ jobs:
           export PATH="$CLANG_DIR/bin:$PATH"
 
           # Defconfig selection
-          DEFCONFIG_NAME=$(ls arch/arm64/configs/*defconfig 2>/dev/null | head -n 1 | xargs basename)
+          DEFCONFIG_PATH=$(ls arch/arm64/configs/*a12s*defconfig arch/arm64/configs/*exynos850*defconfig 2>/dev/null | head -n 1)
+          if [ -z "$DEFCONFIG_PATH" ]; then
+            DEFCONFIG_PATH=$(ls arch/arm64/configs/*defconfig 2>/dev/null | head -n 1)
+          fi
+          DEFCONFIG_NAME=$(basename "$DEFCONFIG_PATH")
           echo "==> Target Defconfig: $DEFCONFIG_NAME"
           make O=out $DEFCONFIG_NAME
 
