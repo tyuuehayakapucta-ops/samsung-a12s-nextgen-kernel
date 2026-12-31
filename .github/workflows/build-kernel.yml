@@ -146,9 +146,7 @@ jobs:
           sed -i '/kernelsu/d' drivers/Kconfig
           fi
           
-          if ! grep -q "ksu_is_init_rc_hook_enabled" fs/read_write.c | grep -q "__read_mostly"; then
-          printf "\nbool ksu_is_init_rc_hook_enabled __read_mostly = false;\nbool ksu_vfs_read_hook __read_mostly = false;\nbool ksu_execveat_hook __read_mostly = false;\nbool ksu_input_hook __read_mostly = false;\n" >> fs/read_write.c
-          fi
+          printf "\nDEFINE_STATIC_KEY_TRUE(ksu_is_init_rc_hook_enabled);\n" >> fs/read_write.c
 
           make O=out $DEFCONFIG_NAME
 
