@@ -78,4 +78,9 @@ if [ -f "fs/susfs.c" ] && ! grep -q "susfs.o" fs/Makefile; then
     echo "obj-y += susfs.o" >> fs/Makefile
 fi
 
+# Force manual hooks mode when KPROBES is disabled
+if [ -f "drivers/kernelsu/Kconfig" ]; then
+    sed -i 's/depends on KPROBES/depends on KSU/g' drivers/kernelsu/Kconfig
+fi
+
 echo "[✓] KernelSU & SUSFS integration setup complete."
