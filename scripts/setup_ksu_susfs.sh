@@ -54,17 +54,9 @@ if [ -f "drivers/kernelsu/Makefile" ]; then
     echo "ccflags-y += -Wno-missing-braces -Wno-error" >> drivers/kernelsu/Makefile
 fi
 
-# Setup NoMount framework (expected by fs/Kconfig)
-echo "[+] Setting up NoMount in $KERNEL_DIR..."
-if git clone --depth=1 https://github.com/ametoxg/nomount.git nomount_tmp 2>/dev/null; then
-    mkdir -p fs/nomount
-    cp -r nomount_tmp/kernel/src/* fs/nomount/
-    rm -rf nomount_tmp
-    echo "[✓] fs/nomount files placed physically."
-else
-    mkdir -p fs/nomount
-    touch fs/nomount/Kconfig fs/nomount/Makefile
-fi
+# Setup empty NoMount stub (expected by fs/Kconfig)
+mkdir -p fs/nomount
+touch fs/nomount/Kconfig fs/nomount/Makefile
 
 # Verify Kconfig exists
 if [ -f "drivers/kernelsu/Kconfig" ]; then
