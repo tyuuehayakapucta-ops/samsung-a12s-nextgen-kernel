@@ -93,10 +93,11 @@ set_config "CONFIG_NET_SCH_FQ" "y"
 
 echo "[+] 5. Enabling KernelSU & Modern Root Hooks..."
 set_config "CONFIG_KSU" "y"
-# set_config "CONFIG_KSU_SUSFS" "y"
-set_config "CONFIG_OVERLAY_FS" "y"
-set_config "CONFIG_KALLSYMS" "y"
-set_config "CONFIG_KALLSYMS_ALL" "y"
+set_config "CONFIG_KSU_MANUAL_HOOK" "y"
+disable_config "CONFIG_KPROBES"
+disable_config "CONFIG_HAVE_KPROBES"
+disable_config "CONFIG_KRETPROBES"
+
 
 echo "[+] 6. Tuning CPU Scheduler & Performance..."
 set_config "CONFIG_CPU_FREQ_GOV_SCHEDUTIL" "y"
