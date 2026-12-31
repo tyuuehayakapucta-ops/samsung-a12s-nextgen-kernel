@@ -142,6 +142,7 @@ jobs:
           fi
           DEFCONFIG_NAME=$(basename "$DEFCONFIG_PATH")
           echo "==> Target Defconfig: $DEFCONFIG_NAME"
+          sed -i '/kernelsu/d' drivers/Kconfig
           make O=out $DEFCONFIG_NAME
 
           if [ "${{ github.event.inputs.clean_build }}" = "true" ]; then
