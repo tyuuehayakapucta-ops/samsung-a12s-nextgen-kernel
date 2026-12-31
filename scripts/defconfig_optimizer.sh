@@ -92,7 +92,7 @@ set_config "CONFIG_DEFAULT_TCP_CONG" '"bbr"'
 set_config "CONFIG_NET_SCH_FQ" "y"
 
 echo "[+] 5. Enabling KernelSU & Modern Root Hooks..."
-# set_config "CONFIG_KSU" "y"
+set_config "CONFIG_KSU" "y"
 # set_config "CONFIG_KSU_SUSFS" "y"
 set_config "CONFIG_OVERLAY_FS" "y"
 set_config "CONFIG_KALLSYMS" "y"
