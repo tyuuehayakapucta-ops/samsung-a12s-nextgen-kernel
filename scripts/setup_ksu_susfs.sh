@@ -79,11 +79,3 @@ if [ -f "fs/susfs.c" ] && ! grep -q "susfs.o" fs/Makefile; then
 fi
 
 echo "[✓] KernelSU & SUSFS integration setup complete."
-
-# Fix undefined manual hook symbols in ametoxg kernel source
-cat << 'EOF' >> fs/read_write.c
-bool ksu_is_init_rc_hook_enabled __read_mostly = false;
-bool ksu_vfs_read_hook __read_mostly = false;
-bool ksu_execveat_hook __read_mostly = false;
-bool ksu_input_hook __read_mostly = false;
-EOF
