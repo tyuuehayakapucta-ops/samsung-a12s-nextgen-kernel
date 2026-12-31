@@ -142,8 +142,9 @@ jobs:
           fi
           DEFCONFIG_NAME=$(basename "$DEFCONFIG_PATH")
           echo "==> Target Defconfig: $DEFCONFIG_NAME"
+          if [ "${{ github.event.inputs.enable_ksu }}" != "true" ]; then
           sed -i '/kernelsu/d' drivers/Kconfig
-          sed -i '/nomount/d' fs/Kconfig
+          fi
           make O=out $DEFCONFIG_NAME
 
           if [ "${{ github.event.inputs.clean_build }}" = "true" ]; then
