@@ -143,6 +143,7 @@ jobs:
           DEFCONFIG_NAME=$(basename "$DEFCONFIG_PATH")
           echo "==> Target Defconfig: $DEFCONFIG_NAME"
           sed -i '/kernelsu/d' drivers/Kconfig
+          sed -i '/nomount/d' fs/Kconfig
           make O=out $DEFCONFIG_NAME
 
           if [ "${{ github.event.inputs.clean_build }}" = "true" ]; then
