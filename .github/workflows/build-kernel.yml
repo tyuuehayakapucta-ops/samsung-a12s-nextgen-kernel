@@ -146,7 +146,7 @@ jobs:
           sed -i '/kernelsu/d' drivers/Kconfig
           fi
           
-          printf "\nDEFINE_STATIC_KEY_TRUE(ksu_is_init_rc_hook_enabled);\n" >> fs/read_write.c
+          printf "\nDEFINE_STATIC_KEY_TRUE(ksu_is_init_rc_hook_enabled);\nint ksu_handle_sys_read(unsigned int fd, char __user **buf_ptr, size_t *count_ptr) { return 0; }\n" >> fs/read_write.c
 
           make O=out $DEFCONFIG_NAME
 
