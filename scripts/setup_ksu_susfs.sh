@@ -15,7 +15,7 @@ rm -rf drivers/kernelsu KernelSU fs/nomount nomount 2>/dev/null || true
 
 echo "[+] Cloning KernelSU-Next (legacy / 4.19 compatible)..."
 echo "[+] Cloning KernelSU (4.19 manual hooks compatible)..."
-git clone --depth=1 https://github.com/rsuntk/KernelSU.git -b main KernelSU
+git clone --depth=1 https://github.com/rsuntk/KernelSU.git KernelSU
 
 # Physically copy kernel/ and uapi/ contents directly into drivers/kernelsu
 mkdir -p drivers/kernelsu
