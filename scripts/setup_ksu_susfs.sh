@@ -14,10 +14,8 @@ echo "[*] Setting up KernelSU-Next / KernelSU in $KERNEL_DIR..."
 rm -rf drivers/kernelsu KernelSU fs/nomount nomount 2>/dev/null || true
 
 echo "[+] Cloning KernelSU-Next (legacy / 4.19 compatible)..."
-if ! git clone --depth=1 https://github.com/KernelSU-Next/KernelSU-Next.git -b legacy KernelSU 2>/dev/null; then
-    echo "[!] Fallback: Cloning upstream KernelSU..."
-    git clone --depth=1 https://github.com/tiann/KernelSU.git KernelSU
-fi
+echo "[+] Cloning KernelSU (4.19 manual hooks compatible)..."
+git clone --depth=1 https://github.com -b main KernelSU
 
 # Physically copy kernel/ and uapi/ contents directly into drivers/kernelsu
 mkdir -p drivers/kernelsu
