@@ -15,7 +15,7 @@ rm -rf drivers/kernelsu KernelSU fs/nomount nomount 2>/dev/null || true
 
 echo "[+] Cloning KernelSU-Next (legacy / 4.19 compatible)..."
 echo "[+] Cloning KernelSU (4.19 manual hooks compatible)..."
-git clone --depth=1 https://github.com -b main KernelSU
+git clone --depth=1 https://github.com/rsuntk/KernelSU.git -b main KernelSU
 
 # Physically copy kernel/ and uapi/ contents directly into drivers/kernelsu
 mkdir -p drivers/kernelsu
@@ -74,11 +74,6 @@ fi
 # SUSFS hooks
 if [ -f "fs/susfs.c" ] && ! grep -q "susfs.o" fs/Makefile; then
     echo "obj-y += susfs.o" >> fs/Makefile
-fi
-
-# Force manual hooks mode when KPROBES is disabled
-if [ -f "drivers/kernelsu/Kconfig" ]; then
-    sed -i 's/depends on KPROBES/depends on KSU/g' drivers/kernelsu/Kconfig
 fi
 
 echo "[✓] KernelSU & SUSFS integration setup complete."
