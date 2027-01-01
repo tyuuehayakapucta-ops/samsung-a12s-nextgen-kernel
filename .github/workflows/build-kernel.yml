@@ -74,7 +74,7 @@ jobs:
           if [ ! -d "kernel_src" ]; then
             echo "==> Cloning upstream A12s / Exynos 850 kernel source..."
             git clone --depth=1 https://github.com/galaxym12development/android_kernel_samsung_exynos850.git -b android-14.0 kernel_src
-
+          fi
           echo "==> Placing Clang in Samsung standard tree path..."
           mkdir -p kernel_src/toolchain/clang/host/linux-x86
           ln -sfn "$GITHUB_WORKSPACE/toolchain/clang-r353983c" kernel_src/toolchain/clang/host/linux-x86/clang-r353983c
