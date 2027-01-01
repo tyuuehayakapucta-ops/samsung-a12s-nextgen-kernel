@@ -73,8 +73,7 @@ jobs:
         run: |
           if [ ! -d "kernel_src" ]; then
             echo "==> Cloning upstream A12s / Exynos 850 kernel source..."
-            git clone --depth=1 https://github.com/ametoxg/android_kernel_samsung_a12s.git -b main kernel_src
-          fi
+            git clone --depth=1 https://github.com/galaxym12development/android_kernel_samsung_exynos850.git -b android-14.0 kernel_src
 
           echo "==> Placing Clang in Samsung standard tree path..."
           mkdir -p kernel_src/toolchain/clang/host/linux-x86
@@ -146,9 +145,6 @@ jobs:
           sed -i '/kernelsu/d' drivers/Kconfig
           fi
           
-          sed -i '/susfs/d' fs/Kconfig fs/Makefile
-          printf "\nDEFINE_STATIC_KEY_TRUE(ksu_is_init_rc_hook_enabled);\nint ksu_handle_sys_read(unsigned int fd) { return 0; }\n" >> fs/read_write.c
-
           make O=out $DEFCONFIG_NAME
 
           if [ "${{ github.event.inputs.clean_build }}" = "true" ]; then
